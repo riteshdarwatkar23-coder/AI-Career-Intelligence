@@ -1,6 +1,9 @@
-from job_data import load_jobs
-from fastapi import APIRouter, Depends, HTTPException
-from models import Job
+from fastapi import APIRouter, Depends
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+from models import JobResponse
+from database_models import Job as JobModel
+from session import get_db
 
 
 router = APIRouter()
@@ -13,19 +16,16 @@ def read_message(message: str = Depends(get_api_message)):
 
 
 
-@router.get("/jobs", response_model=list[Job])
-def get_jobs(location: str | None=None, role: str | None=None):
-    jobs = load_jobs()
+@router.get("/jobs", response_model=list[JobResponse])
+def get_jobs(location: str | None=None, role: str | None=None, db: Session = Depends(get_db)):
+    stmt = select(JobModel)
 
-    filtered_jobs = []
+    if location:
+        stmt = stmt.where(JobModel.location.ilike(f"%{location}%"))
+    if role:
+        stmt = stmt.where(JobModel.title.ilike(f"%{role}%"))
+    result = db.execute(stmt)
+    jobs = result.scalars().all()
 
-    for job in jobs:
-        location_matches = (location is None or location.lower() in job["location"].lower())
-
-        role_matches = (role is None or role.lower() in job["title"].lower())
-
-        if location_matches and role_matches:
-            filtered_jobs.append(job)
-
-    return filtered_jobs
+    return jobs
 

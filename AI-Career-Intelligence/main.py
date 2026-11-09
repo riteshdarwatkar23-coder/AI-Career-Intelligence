@@ -11,11 +11,14 @@ def load_profile():
     try:
         with open(profile_path, "r") as file:
             return json.load(file)
-    except:
-        print("Could not load the profile.")
+    except FileNotFoundError:
+        print("No saved profile yet. Let's create one.")
+        return None
+    except json.JSONDecodeError:
+        print("The profile file is damaged and can't be read.")
         return None
 if os.path.exists(profile_path):
-    print("Profile already exist.")
+    print("Profile already exists.")
     loaded_profile = load_profile()
     if loaded_profile is not None:
         student_profile = loaded_profile
