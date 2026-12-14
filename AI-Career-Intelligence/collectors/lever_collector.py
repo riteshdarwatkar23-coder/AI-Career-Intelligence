@@ -1,10 +1,9 @@
 import json
-import requests
+from collectors.request_utils import make_request
 
 def collect_lever_jobs(board_identifier, output_file=None):
     api_url = f"https://api.lever.co/v0/postings/{board_identifier}?mode=json"
-    response = requests.get(api_url, timeout=10)
-    response.raise_for_status()
+    response = make_request(api_url)
     jobs = response.json()
     if output_file is None:
         output_file = f"data/raw_{board_identifier}_jobs.json"
