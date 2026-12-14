@@ -5,7 +5,8 @@
     "platform": "Greenhouse",
     "board_identifier": "6sense",
     "api_endpoint": "https://boards-api.greenhouse.io/v1/boards/6sense/jobs",
-    "verification_status": "Partially Verified"
+    "verification_status": "Partially Verified",
+    "enabled": true
     },
     {
     "company": "Cin7",
@@ -13,7 +14,8 @@
     "platform": "Lever",
     "board_identifier": "cin7",
     "api_endpoint": "https://api.lever.co/v0/postings/cin7?mode=json",
-    "verification_status": "Partially Verified"
+    "verification_status": "Partially Verified",
+    "enabled": true
     },
     {
     "company": "Razorpay",
@@ -21,7 +23,8 @@
     "platform": "Greenhouse",
     "board_identifier": "razorpaysoftwareprivatelimited",
     "api_endpoint": "https://boards-api.greenhouse.io/v1/boards/razorpaysoftwareprivatelimited/jobs",
-    "verification_status": "Partially Verified"
+    "verification_status": "Partially Verified",
+    "enabled": true
     },
     {
     "company": "CommerceIQ",
@@ -29,7 +32,8 @@
     "platform": "Greenhouse",
     "board_identifier": "commerceiq",
     "api_endpoint": "https://boards-api.greenhouse.io/v1/boards/commerceiq/jobs",
-    "verification_status": "Partially Verified"
+    "verification_status": "Partially Verified",
+    "enabled": true
     },
     {
     "company": "Acceldata",
@@ -37,7 +41,8 @@
     "platform": "Lever",
     "board_identifier": "acceldata",
     "api_endpoint": "https://api.lever.co/v0/postings/acceldata?mode=json",
-    "verification_status": "Partially Verified"
+    "verification_status": "Partially Verified",
+    "enabled": true
     },
     {
     "company": "Nium",
@@ -45,7 +50,8 @@
     "platform": "Lever",
     "board_identifier": "nium",
     "api_endpoint": "https://api.lever.co/v0/postings/nium?mode=json",
-    "verification_status": "Partially Verified"
+    "verification_status": "Partially Verified",
+    "enabled": true
     },
     {
     "company": "Together AI",
@@ -53,7 +59,8 @@
     "platform": "Greenhouse",
     "board_identifier": "togetherai",
     "api_endpoint": "https://boards-api.greenhouse.io/v1/boards/togetherai/jobs",
-    "verification_status": "Partially Verified"
+    "verification_status": "Partially Verified",
+    "enabled": true
     },
     {
     "company": "Observe.AI",
@@ -61,7 +68,8 @@
     "platform": "Greenhouse",
     "board_identifier": "observeai",
     "api_endpoint": "https://boards-api.greenhouse.io/v1/boards/observeai/jobs",
-    "verification_status": "Partially Verified"
+    "verification_status": "Partially Verified",
+    "enabled": true
     },
     {
     "company": "Coupa",
@@ -69,7 +77,8 @@
     "platform": "Lever",
     "board_identifier": "coupa",
     "api_endpoint": "https://api.lever.co/v0/postings/coupa?mode=json",
-    "verification_status": "Partially Verified"
+    "verification_status": "Partially Verified",
+    "enabled": true
     },
     {
     "company": "CRED",
@@ -77,7 +86,8 @@
     "platform": "Lever",
     "board_identifier": "cred",
     "api_endpoint": "https://api.lever.co/v0/postings/cred?mode=json",
-    "verification_status": "Partially Verified"
+    "verification_status": "Partially Verified",
+    "enabled": false
     }
 
 ]

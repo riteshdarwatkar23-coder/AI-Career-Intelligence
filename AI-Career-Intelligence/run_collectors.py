@@ -10,6 +10,9 @@ def load_sources():
 sources = load_sources()
 
 for source in sources:
+    if not source.get("enabled", False):
+        print(f"Skipping {source['company']}: source disabled")
+        continue
 
     if source["platform"] == "Greenhouse":
         print(f"Collecting jobs from {source['company']}...")
