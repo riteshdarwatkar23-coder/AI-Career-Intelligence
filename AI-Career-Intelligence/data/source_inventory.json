@@ -1,0 +1,83 @@
+[
+    {
+    "company": "6sense",
+    "careers_url": "https://6sense.com/about-us/join-us",
+    "platform": "Greenhouse",
+    "board_identifier": "6sense",
+    "api_endpoint": "https://boards-api.greenhouse.io/v1/boards/6sense/jobs",
+    "verification_status": "Partially Verified"
+    },
+    {
+    "company": "Cin7",
+    "careers_url": "https://www.cin7.com/careers/",
+    "platform": "Lever",
+    "board_identifier": "cin7",
+    "api_endpoint": "https://api.lever.co/v0/postings/cin7?mode=json",
+    "verification_status": "Partially Verified"
+    },
+    {
+    "company": "Razorpay",
+    "careers_url": "https://razorpay.com/careers/",
+    "platform": "Greenhouse",
+    "board_identifier": "razorpaysoftwareprivatelimited",
+    "api_endpoint": "https://boards-api.greenhouse.io/v1/boards/razorpaysoftwareprivatelimited/jobs",
+    "verification_status": "Partially Verified"
+    },
+    {
+    "company": "CommerceIQ",
+    "careers_url": "https://www.commerceiq.ai/careers",
+    "platform": "Greenhouse",
+    "board_identifier": "commerceiq",
+    "api_endpoint": "https://boards-api.greenhouse.io/v1/boards/commerceiq/jobs",
+    "verification_status": "Partially Verified"
+    },
+    {
+    "company": "Acceldata",
+    "careers_url": "https://jobs.lever.co/acceldata/",
+    "platform": "Lever",
+    "board_identifier": "acceldata",
+    "api_endpoint": "https://api.lever.co/v0/postings/acceldata?mode=json",
+    "verification_status": "Partially Verified"
+    },
+    {
+    "company": "Nium",
+    "careers_url": "https://www.nium.com/careers",
+    "platform": "Lever",
+    "board_identifier": "nium",
+    "api_endpoint": "https://api.lever.co/v0/postings/nium?mode=json",
+    "verification_status": "Partially Verified"
+    },
+    {
+    "company": "Together AI",
+    "careers_url": "https://job-boards.greenhouse.io/togetherai",
+    "platform": "Greenhouse",
+    "board_identifier": "togetherai",
+    "api_endpoint": "https://boards-api.greenhouse.io/v1/boards/togetherai/jobs",
+    "verification_status": "Partially Verified"
+    },
+    {
+    "company": "Observe.AI",
+    "careers_url": "https://www.observe.ai/careers",
+    "platform": "Greenhouse",
+    "board_identifier": "observeai",
+    "api_endpoint": "https://boards-api.greenhouse.io/v1/boards/observeai/jobs",
+    "verification_status": "Partially Verified"
+    },
+    {
+    "company": "Coupa",
+    "careers_url": "https://www.coupa.com/careers/",
+    "platform": "Lever",
+    "board_identifier": "coupa",
+    "api_endpoint": "https://api.lever.co/v0/postings/coupa?mode=json",
+    "verification_status": "Partially Verified"
+    },
+    {
+    "company": "CRED",
+    "careers_url": "https://careers.cred.club/",
+    "platform": "Lever",
+    "board_identifier": "cred",
+    "api_endpoint": "https://api.lever.co/v0/postings/cred?mode=json",
+    "verification_status": "Partially Verified"
+    }
+
+]

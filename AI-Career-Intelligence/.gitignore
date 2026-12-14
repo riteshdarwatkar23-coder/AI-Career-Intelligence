@@ -1,6 +1,37 @@
+
+# Python virtual environment
 .venv/
+
+# Python cache
 __pycache__/
-.env
-.DS_Store
 *.py[cod]
+
+# Environment variables and secrets
+.env
+
+# macOS
+.DS_Store
+
+# Personal student profile
 student_profile/student_data.json
+
+# VS Code local settings
+.vscode/
+
+# Temporary collector test scripts
+test_*_collector.py
+test_apicollector.py
+
+# Temporary collected test data
+data/test_*.json
+
+# Local learning and practice files
+practice/
+
+# Local HTTP, JSON, and SQLAlchemy practice files
+http_test.py
+test_json.py
+test_sqlalchemy.py
+
+# Generated raw job datasets
+data/raw_*_jobs.json

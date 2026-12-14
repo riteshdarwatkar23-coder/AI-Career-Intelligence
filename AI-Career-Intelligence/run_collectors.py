@@ -1,0 +1,35 @@
+from collectors.greenhouse_collector import collect_greenhouse_jobs
+from collectors.lever_collector import collect_lever_jobs
+import json
+
+def load_sources():
+    with open("data/source_inventory.json", "r") as file:
+        sources = json.load(file)
+    return sources
+
+sources = load_sources()
+
+for source in sources:
+
+    if source["platform"] == "Greenhouse":
+        print(f"Collecting jobs from {source['company']}...")
+
+        jobs = collect_greenhouse_jobs(
+            source["board_identifier"],
+            f"data/raw_{source['company'].lower().replace(' ', '_')}_jobs.json"
+        )
+
+        print(f"Collected {len(jobs)} jobs from {source['company']}")
+
+    elif source["platform"] == "Lever":
+        print(f"Collecting jobs from {source['company']}...")
+
+        jobs = collect_lever_jobs(
+            source["board_identifier"],
+            f"data/raw_{source['company'].lower().replace(' ', '_')}_jobs.json"
+        )
+
+        print(f"Collected {len(jobs)} jobs from {source['company']}")
+
+    else:
+        print(f"Skipping {source['company']}: unsupported platform")
