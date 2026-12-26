@@ -1,0 +1,11 @@
+[
+    {
+        "provider": "ITDrills",
+        "platform": "ITDrills API",
+        "api_endpoint": "https://itdrills.com/api/v1/courses",
+        "collection_method": "REST API",
+        "verification_status": "Verified",
+        "enabled": true,
+        "config": {"pagination": true,"page_size": 50}
+    }
+]

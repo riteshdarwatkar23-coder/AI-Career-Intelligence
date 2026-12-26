@@ -1,5 +1,5 @@
 import json
-from collectors.request_utils import make_request
+from collectors.job_collectors.request_utils import make_request
 
 def collect_greenhouse_jobs(board_token, output_file= None):
     api_url = f"https://boards-api.greenhouse.io/v1/boards/{board_token}/jobs?content=true"

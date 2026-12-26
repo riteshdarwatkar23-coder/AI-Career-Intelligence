@@ -33,5 +33,8 @@ http_test.py
 test_json.py
 test_sqlalchemy.py
 
+# Generated raw course datasets
+data/courses/raw_*.json
+
 # Generated raw job datasets
-data/raw_*_jobs.json
+data/jobs/raw_*_jobs.json

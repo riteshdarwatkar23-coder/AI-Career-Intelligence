@@ -3,7 +3,7 @@ from pathlib import Path
 import pandas as pd
 from urllib.parse import urlparse
 
-from processors.job_cleaner import (
+from processors.job_processors.job_cleaner import (
     clean_greenhouse_job,
     clean_lever_job,
     create_jobs_dataframe,

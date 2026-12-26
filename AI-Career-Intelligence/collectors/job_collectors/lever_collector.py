@@ -1,5 +1,5 @@
 import json
-from collectors.request_utils import make_request
+from collectors.job_collectors.request_utils import make_request
 
 def collect_lever_jobs(board_identifier, output_file=None):
     api_url = f"https://api.lever.co/v0/postings/{board_identifier}?mode=json"
