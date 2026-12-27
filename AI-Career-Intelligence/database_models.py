@@ -17,7 +17,7 @@ class Course(Base):
     __tablename__ = "courses"
     __table_args__ = (UniqueConstraint("platform","external_id", name="uq_course_platform_external_id"),)
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
-    external_id: Mapped[str | None] = mapped_column(String(100), nullable=False)
+    external_id: Mapped[str] = mapped_column(String(100), nullable=False)
     title: Mapped[str] = mapped_column(String(200), nullable=False)
     subtitle: Mapped[str | None] = mapped_column(Text, nullable=True)
     outcome: Mapped[str | None] = mapped_column(Text, nullable=True)
