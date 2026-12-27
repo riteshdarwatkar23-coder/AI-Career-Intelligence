@@ -1,5 +1,6 @@
 import json
 from collectors.course_collectors.course_collector import collect_itdrills_courses, save_courses
+from processors.process_courses import process_and_save_itdrills_courses
 
 COLLECTOR_REGISTRY = {
     "ITDrills": collect_itdrills_courses
@@ -27,4 +28,6 @@ if __name__ == "__main__":
         print(f"Collecting sources from {source["provider"]}...")
         courses = collector(source)
         save_courses(courses)
+        result = process_and_save_itdrills_courses()
+        print("Processing statistics:", result["statistics"])
         print(f"Collected {len(courses)} courses from {source['provider']}")
