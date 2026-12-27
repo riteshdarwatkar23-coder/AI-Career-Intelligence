@@ -1,9 +1,13 @@
 from database_models import Base, Course
-from engine import engine
+from database.connection import engine
 
-Base.metadata.create_all(
-    bind=engine,
-    tables=[Course.__table__]
-)
+def create_course_table():
+    Base.metadata.create_all(
+        bind=engine,
+        tables=[Course.__table__]
+    )
 
-print("Courses table created successfully!")
+    print("Courses table created successfully!")
+
+if __name__  ==  "__main__":
+    create_course_table()

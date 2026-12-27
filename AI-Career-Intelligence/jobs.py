@@ -3,7 +3,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 from models import JobResponse
 from database_models import Job as JobModel
-from session import get_db
+from database.session import get_db
 
 
 router = APIRouter()

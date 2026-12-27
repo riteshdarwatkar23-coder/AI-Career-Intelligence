@@ -7,32 +7,37 @@ def load_sources():
         sources = json.load(file)
     return sources
 
-sources = load_sources()
 
-for source in sources:
-    if not source.get("enabled", False):
-        print(f"Skipping {source['company']}: source disabled")
-        continue
+def run_job_collectors():
+    sources = load_sources()
 
-    if source["platform"] == "Greenhouse":
-        print(f"Collecting jobs from {source['company']}...")
+    for source in sources:
+        if not source.get("enabled", False):
+            print(f"Skipping {source['company']}: source disabled")
+            continue
 
-        jobs = collect_greenhouse_jobs(
-            source["board_identifier"],
-            f"data/jobs/raw_{source['company'].lower().replace(' ', '_')}_jobs.json"
-        )
+        if source["platform"] == "Greenhouse":
+            print(f"Collecting jobs from {source['company']}...")
 
-        print(f"Collected {len(jobs)} jobs from {source['company']}")
+            jobs = collect_greenhouse_jobs(
+                source["board_identifier"],
+                f"data/jobs/raw_{source['company'].lower().replace(' ', '_')}_jobs.json"
+            )
 
-    elif source["platform"] == "Lever":
-        print(f"Collecting jobs from {source['company']}...")
+            print(f"Collected {len(jobs)} jobs from {source['company']}")
 
-        jobs = collect_lever_jobs(
-            source["board_identifier"],
-            f"data/jobs/raw_{source['company'].lower().replace(' ', '_')}_jobs.json"
-        )
+        elif source["platform"] == "Lever":
+            print(f"Collecting jobs from {source['company']}...")
 
-        print(f"Collected {len(jobs)} jobs from {source['company']}")
+            jobs = collect_lever_jobs(
+                source["board_identifier"],
+                f"data/jobs/raw_{source['company'].lower().replace(' ', '_')}_jobs.json"
+            )
 
-    else:
-        print(f"Skipping {source['company']}: unsupported platform")
+            print(f"Collected {len(jobs)} jobs from {source['company']}")
+
+        else:
+            print(f"Skipping {source['company']}: unsupported platform")
+
+if __name__ == "__main__":
+    run_job_collectors()

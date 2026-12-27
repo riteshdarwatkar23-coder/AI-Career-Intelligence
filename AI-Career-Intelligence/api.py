@@ -3,7 +3,7 @@ from sqlalchemy.orm import Session
 from jobs import router as jobs_router
 from models import Job, JobResponse, DeleteJobResponse
 from database_models import Job as JobModel
-from session import get_db
+from database.session import get_db
 from sqlalchemy.exc import SQLAlchemyError
                             
 app = FastAPI()
