@@ -41,3 +41,6 @@ data/jobs/raw_*_jobs.json
 
 # Generated enriched job dataset
 data/jobs/processed_jobs_enriched.csv
+
+# Intermediate processed job dataset
+data/jobs/processed_jobs.csv
