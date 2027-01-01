@@ -44,3 +44,6 @@ data/jobs/processed_jobs_enriched.csv
 
 # Intermediate processed job dataset
 data/jobs/processed_jobs.csv
+
+# Local experimental test scripts
+tests/
