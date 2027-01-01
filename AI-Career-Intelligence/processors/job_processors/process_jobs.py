@@ -3,14 +3,22 @@ from pathlib import Path
 import pandas as pd
 from urllib.parse import urlparse
 
+
 from processors.job_processors.job_cleaner import (
     clean_greenhouse_job,
     clean_lever_job,
     create_jobs_dataframe,
 )
+from processors.job_processors.skill_extractor import (
+    clean_html_description,
+    extract_skills,
+    normalize_skills,
+)
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
+from processors.job_processors.skill_dictionary import SKILL_DICTIONARY
+from processors.job_processors.job_classifier import classify_job
 
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DATA_DIR = PROJECT_ROOT / "data"
 
 SOURCE_INVENTORY_PATH = DATA_DIR / "source_inventory.json"
@@ -94,6 +102,41 @@ def create_processed_jobs_dataframe():
     jobs_df = create_jobs_dataframe(all_cleaned_jobs)
 
     return jobs_df
+
+
+def enrich_jobs_dataframe(jobs_df):
+    enrich_jobs_df = jobs_df.copy()
+
+    enrich_jobs_df["cleaned_description"] = enrich_jobs_df["description"].apply(clean_html_description)
+
+    enrich_jobs_df["extracted_skills"] = enrich_jobs_df["cleaned_description"].apply(
+        lambda description: extract_skills(description, SKILL_DICTIONARY)
+    )
+
+    enrich_jobs_df["normalized_skills"] = enrich_jobs_df["extracted_skills"].apply(
+        lambda skills: normalize_skills(skills, SKILL_DICTIONARY)
+    )
+
+    enrich_jobs_df["title_skills"] = enrich_jobs_df["title"].apply(
+        lambda title: normalize_skills(extract_skills(title,SKILL_DICTIONARY), SKILL_DICTIONARY)
+    )
+
+    enrich_jobs_df["combined_skills"] = enrich_jobs_df.apply(
+        lambda row: list(dict.fromkeys(row["normalized_skills"]+row["title_skills"])), axis= 1
+    )
+
+    enrich_jobs_df["job_type"] = enrich_jobs_df["title"].apply(classify_job)
+
+    return enrich_jobs_df
+
+def save_enriched_jobs_dataframe(enriched_jobs_df):
+    output_path = DATA_DIR / "jobs" / "processed_jobs_enriched.csv"
+
+    enriched_jobs_df.to_csv(output_path, index=False)
+
+    print(f"\nEnriched dataset saved to: {output_path}")
+    print(f"Total enriched jobs: {len(enriched_jobs_df)}")
+
 
 
 def is_valid_application_url(url):

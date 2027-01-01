@@ -1,5 +1,6 @@
-from sqlalchemy import Integer,String,Text,Date,JSON,UniqueConstraint
+from sqlalchemy import Integer,String,Text,Date,DateTime,JSON,UniqueConstraint
 from sqlalchemy.orm import DeclarativeBase,Mapped,mapped_column
+from datetime import datetime
 
 class Base(DeclarativeBase):
     pass
@@ -11,7 +12,23 @@ class Job(Base):
     company: Mapped[str] = mapped_column(String(150), nullable= False)
     location: Mapped[str] = mapped_column(String(100), nullable= False)
     source_id: Mapped[int | None] = mapped_column(Integer, nullable= True)
-
+    normalized_location: Mapped[str | None] = mapped_column(String(150), nullable=True)
+    location_options: Mapped[list[str] | None] = mapped_column(JSON, nullable=True)
+    application_url: Mapped[str | None] = mapped_column(Text, nullable=True)
+    description: Mapped[str | None] = mapped_column(Text, nullable=True)
+    date_posted: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    date_updated: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    workplace_type: Mapped[str | None] = mapped_column(String(50), nullable=True)
+    commitment: Mapped[str | None] = mapped_column(String(100), nullable=True)
+    department: Mapped[str | None] = mapped_column(String(150), nullable=True)
+    team: Mapped[str | None] = mapped_column(String(150), nullable=True)
+    source: Mapped[str | None] = mapped_column(String(100), nullable=True)
+    cleaned_description: Mapped[str | None] = mapped_column(Text, nullable=True)
+    extracted_skills: Mapped[list[str] | None] = mapped_column(JSON, nullable=True)
+    normalized_skills: Mapped[list[str] | None] = mapped_column(JSON, nullable=True)
+    title_skills: Mapped[list[str] | None] = mapped_column(JSON, nullable=True)
+    combined_skills: Mapped[list[str] | None] = mapped_column(JSON, nullable=True)
+    job_type: Mapped[str | None] = mapped_column(String(30), nullable=True)
 
 class Course(Base):
     __tablename__ = "courses"
